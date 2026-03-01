@@ -1,0 +1,140 @@
+/* ============================= */
+/* HERO SECTION MAIN WRAPPER    */
+/* ============================= */
+
+.hero-section {
+  overflow-x: hidden !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  position: relative;
+}
+
+.hero-background {
+  width: 100%;
+  height: 100vh;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  overflow: hidden;
+}
+
+/* IMPORTANT: z-index set to 1 so it NEVER overlaps other pages */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 1;     /* FIX: prevents overlapping on Products page */
+}
+
+/* ============================= */
+/* BACKGROUND VIDEO / IMAGE     */
+/* ============================= */
+
+.hero-video {
+  position: absolute;
+  top: 0;                   /* FIXED */
+  left: 0;                  /* FIXED */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;              /* FIXED: stays behind overlay and content */
+  transform: none;          /* FIXED: removed translate to avoid page shifting */
+}
+
+/* ============================= */
+/* DARK OVERLAY                 */
+/* ============================= */
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(2px);
+  z-index: 0;               /* FIXED */
+}
+
+/* ============================= */
+/* CONTENT                      */
+/* ============================= */
+
+.hero-content {
+  position: relative;       /* FIX: ensure content is above overlay */
+  text-align: center;
+  color: white;
+  z-index: 5;               /* FIXED */
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.hero-content h1 {
+  font-size: 60px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: slideDown 1s ease;
+}
+
+.hero-content p {
+  font-size: 22px;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+/* CTA BUTTON */
+.hero-btn {
+  padding: 12px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  background: #ffc107;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  color: black;
+  transition: 0.3s ease;
+  text-decoration: none;   /* Link underline hata dega */
+  display: inline-block;   /* Button jaisa behave karega */
+}
+
+.hero-btn:hover {
+  background: #ffca2c;
+  transform: scale(1.05);
+}
+
+
+/* ============================= */
+/* ANIMATIONS                   */
+/* ============================= */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================= */
+/* RESPONSIVE                   */
+/* ============================= */
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 40px;
+  }
+  .hero-content p {
+    font-size: 18px;
+  }
+  .hero-btn {
+    font-size: 16px;
+    padding: 10px 25px;
+  }
+}

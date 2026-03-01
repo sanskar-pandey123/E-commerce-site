@@ -1,0 +1,97 @@
+/* MAIN WRAPPER */
+.services-wrapper {
+  padding: 70px 40px;
+  background: linear-gradient(to bottom, #f0f5ff, #ffffff);
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* TITLE */
+.services-title-first {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.services-subtitle-first {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+/* GRID */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+  max-width: 1300px;
+  margin: auto;
+  margin-top: 40px;
+}
+
+/* SERVICE BOX */
+.service-box {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(15px);
+  padding: 35px 25px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+
+  transition: 0.35s ease-in-out;
+  min-height: 320px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* HOVER EFFECT */
+.service-box:hover {
+  transform: translateY(-10px) scale(1.03);
+  background: rgba(255,255,255,0.85);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  border-color: #007bff;
+}
+
+/* ICON */
+.service-icon {
+  font-size: 50px;
+  color: #007bff;
+  margin-bottom: 15px;
+  transition: 0.35s ease;
+}
+
+.service-box:hover .service-icon {
+  transform: scale(1.2) rotate(4deg);
+  color: #0056d6;
+}
+
+/* HEADINGS */
+.service-box h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+/* PARAGRAPH */
+.service-box p {
+  color: #555;
+  font-size: 15px;
+  margin-top: 10px;
+  line-height: 22px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}

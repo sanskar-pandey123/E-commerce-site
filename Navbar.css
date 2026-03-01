@@ -1,0 +1,103 @@
+/* MAIN NAVBAR */
+.main-navbar {
+  width: 100%;
+  padding: 15px 20px;
+  background: #0d6efd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* LOGO */
+.nav-logo {
+  font-size: 26px;
+  font-weight: 800;
+  color: white;
+  text-decoration: none;
+}
+
+/* MENU */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  transition: 0.3s ease;
+}
+
+/* LINKS */
+.nav-link {
+  color: white;
+  font-size: 16px;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+
+  /* Smooth Animation */
+  transition: all 0.28s ease-in-out;
+  position: relative;
+}
+
+/* HOVER EFFECT — Smooth Glow + Fade */
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.95);
+  color: #0d6efd;
+  transform: translateY(-2px); /* smooth lift */
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.4); /* glowing effect */
+}
+
+
+/* CART BUTTON */
+.nav-cart {
+  background: #ffd700;
+  padding: 7px 16px;
+  border-radius: 20px;
+  color: black;
+  margin-right: 30px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* COUNT */
+.cart-count {
+  background: rgb(48, 104, 255);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 50%;
+}
+
+/* HAMBURGER */
+.hamburger-icon {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+  margin-right: 30px;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+
+  .hamburger-icon {
+    display: block;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 65px;
+    right: -100%;
+    width: 230px;
+    background: #0d6efd;
+    padding: 20px;
+    gap: 15px;
+    flex-direction: column;
+    border-radius: 10px 0 0 10px;
+    transition: 0.3s ease;
+  }
+
+  .nav-menu.active {
+    right: 0;
+  }
+}

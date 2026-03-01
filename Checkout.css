@@ -1,0 +1,239 @@
+/* ---------------- MAIN LAYOUT ---------------- */
+.checkout-container {
+  display: flex;
+  gap: 20px;
+  padding: 20px 60px;
+  background: #f1f3f6;
+  animation: fadeIn 0.5s ease;
+}
+
+.left-section {
+  width: 65%;
+  animation: slideIn 0.5s ease;
+}
+
+.right-section {
+  width: 35%;
+  background: white;
+  padding: 20px;
+  height: fit-content;
+  border-radius: 6px;
+  animation: slideInRight 0.5s ease;
+  border: 1px solid #e0e0e0;
+}
+
+/* ---------------- COMMON BOX ---------------- */
+.box {
+  background: white;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  transition: 0.3s ease;
+}
+
+/* ---------------- ORDER SUMMARY ---------------- */
+.order-box {
+  display: flex;
+  gap: 15px;
+}
+
+.order-box img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* ---------------- PLACE ORDER BUTTON ---------------- */
+.place-order-btn {
+  width: 100%;
+  padding: 12px;
+  background: #fb641b;
+  color: white;
+  font-size: 18px;
+  border: none;
+  border-radius: 6px;
+  transition: 0.3s ease;
+}
+
+.place-order-btn:hover {
+  background: #ff7a35;
+  transform: translateY(-2px);
+}
+
+/* ---------------- PHONE SECTION ---------------- */
+.phone-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #f7f7f7;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.phone-item:hover {
+  background: #eaeaea;
+}
+
+.phone-item.active {
+  border: 1px solid #2874f0;
+  background: #eef4ff;
+}
+
+/* Delete Button */
+.delete-btn {
+  background: #ff3b3b;
+  color: white;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: #d70000;
+}
+
+/* Add New Phone */
+.add-phone-box {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.add-phone-box input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.add-phone-box button {
+  padding: 10px 15px;
+  background: #2874f0;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.add-phone-box button:hover {
+  background: #1a5cc6;
+}
+
+/* ---------------- ADDRESS SECTION ---------------- */
+.address-item {
+  border: 1px solid transparent;
+  padding: 12px;
+  background: #f7f7f7;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  transition: 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.address-item:hover {
+  background: #eaeaea;
+}
+
+.address-item.active {
+  border: 1px solid #2874f0;
+  background: #eef4ff;
+}
+
+/* ---------------- ADD ADDRESS FORM ---------------- */
+.add-address-box {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.add-address-box input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.add-address-box input[name="address"] {
+  grid-column: span 2; /* Full row */
+}
+
+.add-address-box button {
+  grid-column: span 2;
+  padding: 12px;
+  background: #2874f0;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.add-address-box button:hover {
+  background: #1a5cc6;
+}
+
+/* ---------------- DONATE SECTION ---------------- */
+.donate-box {
+  background: #fff7e6;
+  border: 1px solid #ffd58b;
+}
+
+.donate-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 900px) {
+  .checkout-container {
+    flex-direction: column;
+    padding: 10px;
+  }
+  .left-section, .right-section {
+    width: 100%;
+  }
+}
+
+.mandatory-error {
+  color: red;
+  font-size: 14px;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.place-order-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}

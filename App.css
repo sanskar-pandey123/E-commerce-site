@@ -1,0 +1,10 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #fafafa;
+  font-family: Arial, sans-serif;
+}
+html, body {
+  overflow-x: hidden !important;
+  width: 100%;
+}
